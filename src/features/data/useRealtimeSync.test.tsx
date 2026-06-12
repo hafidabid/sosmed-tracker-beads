@@ -51,7 +51,8 @@ describe('useRealtimeSync', () => {
     expect(subscribe).toHaveBeenCalledTimes(1);
 
     // Invoke a registered change callback and assert it invalidates the key.
-    const platformsCall = on.mock.calls.find(
+    const calls = on.mock.calls as unknown as unknown[][];
+    const platformsCall = calls.find(
       (c) => (c[1] as { table: string }).table === 'platforms'
     );
     expect(platformsCall).toBeDefined();
