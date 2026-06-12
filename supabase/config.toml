@@ -1,0 +1,33 @@
+# Minimal Supabase CLI config for local development.
+# See docs/supabase.md §9. Requires the Supabase CLI + Docker to run locally.
+
+project_id = "socmed-planner"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+# Used in emails and redirect allow-list during local dev.
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+# Confirmations disabled for hackathon speed — signups can log in immediately.
+enable_confirmations = false
