@@ -23,7 +23,18 @@ export default defineConfig({
       VITE_SUPABASE_URL: 'http://localhost:54321',
       VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
     },
-    exclude: ['**/node_modules/**', '**/dist/**', '**/e2e/**', '**/.claude/**'],
+    // Default suite is offline-only (jsdom). DB-dependent integration tests
+    // (*.integration.test.ts, supabase/**) are excluded here and run via
+    // `npm run test:integration` against a real Supabase instance. See
+    // docs/supabase.md and the no-local-Supabase workflow.
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/e2e/**',
+      '**/.claude/**',
+      '**/*.integration.test.{ts,tsx}',
+      'supabase/**',
+    ],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
