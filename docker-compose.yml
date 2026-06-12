@@ -1,0 +1,18 @@
+# Builds and serves the production app on http://localhost:8080.
+# VITE_* values are read from .env at build time (Vite inlines them).
+#
+# Supabase backend: this app talks to your Supabase project (cloud) via the
+# VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY in .env. To run a FULL local
+# Supabase stack instead, use the Supabase CLI (`supabase start`) — see
+# docs/supabase.md §9 — and point .env at the local URL/key before building.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
+    ports:
+      - "8080:80"
+    restart: unless-stopped
