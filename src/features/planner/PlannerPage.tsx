@@ -15,7 +15,7 @@
  *     then `useDeletePlannerPost`.
  */
 import * as React from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, FileSpreadsheet, Upload, Download } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { useToast } from '@/components/ui/toast';
 import { usePlatforms } from '@/features/data/hooks/usePlatforms';
@@ -28,6 +28,9 @@ import type { PlannerPost } from '@/features/data/queries/plannerPosts';
 import { useFilterStore } from '@/stores/filterStore';
 import { MONTHS, YEARS } from '@/lib/constants';
 import { PlannerRow } from './PlannerRow';
+import { downloadTemplate } from './excel/template';
+import { parsePlannerWorkbook } from './excel/importPlanner';
+import { exportToXlsx } from './excel/exportPlanner';
 
 /** Months up to and including the current month — the "Year-To-Date" window. */
 const CURRENT_MONTH_INDEX = new Date().getMonth();
@@ -35,6 +38,10 @@ const YTD_MONTHS: readonly string[] = MONTHS.slice(0, CURRENT_MONTH_INDEX + 1);
 
 const SELECT_CLASS =
   'bg-white border border-[#E5E5EA] shadow-sm rounded-xl px-4 py-2.5 text-[14px] font-medium outline-none cursor-pointer text-[#0B4A7B]';
+
+/** Toolbar buttons (Template / Import / Export) — white, bordered, brand text. */
+const TOOLBAR_BTN_CLASS =
+  'bg-white border border-[#E5E5EA] shadow-sm rounded-xl px-4 py-2.5 text-[14px] font-medium outline-none cursor-pointer text-[#0B4A7B] flex items-center gap-2 hover:opacity-80 transition-opacity';
 
 /**
  * Filter posts to the selected year/month and sort by date ascending.
@@ -66,6 +73,7 @@ export function PlannerPage() {
   const deletePost = useDeletePlannerPost();
 
   const [deleteId, setDeleteId] = React.useState<string | null>(null);
+  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
 
   const posts = postsQuery.data ?? [];
   const platforms = platformsQuery.data ?? [];
@@ -73,6 +81,34 @@ export function PlannerPage() {
     () => filterPlannerPosts(posts, year, month),
     [posts, year, month]
   );
+
+  /** platform_id → name, for export rows. */
+  const platformNameById = React.useMemo(
+    () => Object.fromEntries(platforms.map((p) => [p.id, p.name])),
+    [platforms]
+  );
+
+  /** Read the chosen file, parse it, persist each row, then toast a summary. */
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const buffer = await file.arrayBuffer();
+      const { rows: parsed, skipped } = parsePlannerWorkbook(buffer, platforms);
+      for (const row of parsed) {
+        await addPost.mutateAsync(row);
+      }
+      showToast(`Imported ${parsed.length} (skipped ${skipped})`);
+    } catch {
+      showToast('Import failed: invalid file');
+    }
+  };
+
+  const handleExport = () => {
+    exportToXlsx(rows, platformNameById);
+    showToast('Exported planner data');
+  };
 
   const handleAddRow = () => {
     const monthToUse =
@@ -152,10 +188,37 @@ export function PlannerPage() {
           U9 TOOLBAR SLOT — Excel Template / Import / Export buttons inject here.
           Unit U8 renders nothing Excel-related; U9 wires this slot.
         */}
-        <div
-          data-toolbar
-          className="flex flex-wrap items-center gap-3"
-        />
+        <div data-toolbar className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={downloadTemplate}
+            className={TOOLBAR_BTN_CLASS}
+          >
+            <FileSpreadsheet size={16} /> Template
+          </button>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className={TOOLBAR_BTN_CLASS}
+          >
+            <Upload size={16} /> Import
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".xlsx,.xls,.csv"
+            onChange={handleImport}
+            className="hidden"
+            aria-label="Import planner file"
+          />
+          <button
+            type="button"
+            onClick={handleExport}
+            className={TOOLBAR_BTN_CLASS}
+          >
+            <Download size={16} /> Export
+          </button>
+        </div>
       </div>
 
       <div className="bg-white rounded-[24px] shadow-sm border border-[#E5E5EA] flex-1 overflow-hidden flex flex-col relative">
