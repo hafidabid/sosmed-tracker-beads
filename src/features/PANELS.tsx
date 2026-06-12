@@ -1,5 +1,9 @@
 import * as React from 'react';
 
+import { IdeasPage } from '@/features/ideas/IdeasPage';
+import { PlannerPage } from '@/features/planner/PlannerPage';
+import { SettingsPage } from '@/features/settings/SettingsPage';
+
 /**
  * Tab-id → panel component map. This is the single integration seam: when a
  * feature module lands, the orchestrator replaces that tab's `ComingSoon` entry
@@ -31,8 +35,8 @@ export const PANELS: Record<string, React.ComponentType> = {
   // Feature modules replace their ComingSoon entry here (one line per module).
   dashboard: panel('Dashboard'),
   kanban: panel('Board'),
-  planner: panel('Planner'),
+  planner: PlannerPage,
   calendar: panel('Calendar'),
-  ideas: panel('Ideas'),
-  setup: panel('Settings'),
+  ideas: IdeasPage,
+  setup: SettingsPage,
 };
