@@ -14,3 +14,16 @@ pnpm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+
+# Test & build artifacts
+coverage/
+test-results/
+playwright-report/
+.vite/
+
+# Agent worktrees
+.claude/worktrees/
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/

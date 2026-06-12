@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 4% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 4% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 4% 11%;
+    /* Nicslab brand #0B4A7B */
+    --primary: 206 83% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 204 33% 96%;
+    --secondary-foreground: 240 4% 11%;
+    --muted: 204 33% 96%;
+    --muted-foreground: 240 2% 56%;
+    --accent: 204 33% 96%;
+    --accent-foreground: 240 4% 11%;
+    --destructive: 3 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 206 83% 26%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Avenir', 'Avenir Next', 'Nunito', -apple-system, BlinkMacSystemFont,
+      'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6, th {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+/* Custom scrollbar (ported from prototype) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d1d6;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* iOS safe-area helpers */
+.pb-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe-top {
+  padding-top: env(safe-area-inset-top);
+}
