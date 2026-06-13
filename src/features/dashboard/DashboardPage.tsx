@@ -7,12 +7,12 @@
  * Period (Full Year / YTD / month) + year drive the period; the PlatformSlicer
  * drives the platform. Only 'Publish' posts count toward every metric.
  */
-import { useMemo } from 'react';
-import { MONTHS, YEARS } from '@/lib/constants';
-import { usePlannerPosts } from '@/features/data/hooks/usePlannerPosts';
-import { usePlatforms } from '@/features/data/hooks/usePlatforms';
-import { useFollowers } from '@/features/data/hooks/useFollowers';
-import { useFilterStore } from '@/stores/filterStore';
+import { useMemo } from "react";
+import { MONTHS, YEARS } from "@/lib/constants";
+import { usePlannerPosts } from "@/features/data/hooks/usePlannerPosts";
+import { usePlatforms } from "@/features/data/hooks/usePlatforms";
+import { useFollowers } from "@/features/data/hooks/useFollowers";
+import { useFilterStore } from "@/stores/filterStore";
 import {
   calcMetrics,
   buildChartData,
@@ -23,11 +23,11 @@ import {
   isAggregatePeriod,
   YTD_LABEL,
   type PlatformLike,
-} from './metrics';
-import { PlatformSlicer } from './PlatformSlicer';
-import { KpiCards, type GrowthData } from './KpiCards';
-import { TrendChart } from './TrendChart';
-import { ChannelCharts } from './ChannelCharts';
+} from "./metrics";
+import { PlatformSlicer } from "./PlatformSlicer";
+import { KpiCards, type GrowthData } from "./KpiCards";
+import { TrendChart } from "./TrendChart";
+import { ChannelCharts } from "./ChannelCharts";
 
 export function DashboardPage() {
   const year = useFilterStore((s) => s.year);
@@ -43,7 +43,7 @@ export function DashboardPage() {
   const posts = useMemo(() => postsQuery.data ?? [], [postsQuery.data]);
   const platforms: PlatformLike[] = useMemo(
     () => platformsQuery.data ?? [],
-    [platformsQuery.data]
+    [platformsQuery.data],
   );
 
   const isAggregate = isAggregatePeriod(month);
@@ -52,7 +52,7 @@ export function DashboardPage() {
   const currentMetrics = useMemo(
     () => calcMetrics(posts, tracking, filters),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [posts, tracking, platforms, year, month, platform]
+    [posts, tracking, platforms, year, month, platform],
   );
 
   const prevMonth = previousMonth(month);
@@ -62,7 +62,7 @@ export function DashboardPage() {
         ? calcMetrics(posts, tracking, { ...filters, month: prevMonth })
         : null,
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [posts, tracking, platforms, year, month, platform, isAggregate, prevMonth]
+    [posts, tracking, platforms, year, month, platform, isAggregate, prevMonth],
   );
 
   const growth: GrowthData = {
@@ -75,19 +75,19 @@ export function DashboardPage() {
 
   const counts = useMemo(
     () => platformPostCounts(posts, { year, month, platforms }),
-    [posts, year, month, platforms]
+    [posts, year, month, platforms],
   );
 
   const chartData = useMemo(
     () => buildChartData(posts, filters),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [posts, platforms, year, month, platform]
+    [posts, platforms, year, month, platform],
   );
 
   const engRates = useMemo(
     () => platformEngRates(posts, tracking, filters),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [posts, tracking, platforms, year, month]
+    [posts, tracking, platforms, year, month],
   );
 
   return (
@@ -96,7 +96,7 @@ export function DashboardPage() {
       <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 pb-1 border-b border-[#E5E5EA]">
         <div>
           <h1 className="text-[34px] leading-tight font-semibold tracking-tight text-[#000000]">
-            Dashboard
+            Dashboard TEST TEST DIGANTI
           </h1>
           <p className="text-[14px] text-[#8E8E93] font-medium mt-1">
             Social Media Analytics &amp; Slicer Platform
